@@ -1,0 +1,29 @@
+{
+  "name": "nanjing-memorial",
+  "version": "1.0.0",
+  "description": "南京大屠杀死难者线上纪念馆",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages --base=./ --outDir dist-pages",
+    "test:pages": "node checks/pages.mjs",
+    "start": "node server.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:browser": "node checks/browser.mjs",
+    "test:film": "node checks/film.mjs",
+    "test:deployment": "node checks/deployment.mjs",
+    "test:touch": "node checks/touch.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1",
+    "vite": "^7.3.1"
+  },
+  "private": true
+}

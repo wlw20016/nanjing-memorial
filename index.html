@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>南京大屠杀死难者线上纪念馆</title>
+    <meta
+      name="description"
+      content="手持白菊，走过纪念广场，参阅日军侵华与南京大屠杀历史影像，悼念遇难同胞。"
+    />
+    <link rel="icon" href="/dove.svg" />
+    <link rel="preload" href="/art/inscription.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="0" aria-label="三维纪念馆，按 W A S D 或方向键行走，按 G 查看导览"></canvas>
+    <audio id="ambience" src="/audio/air-raid-siren.mp3" preload="none" loop></audio>
+    <div class="shade"></div>
+    <header>
+      <div class="identity">
+        <img src="/dove.svg" alt="" width="55" height="52" />
+        <div>
+          <h1>南京大屠杀线上纪念馆</h1>
+          <span>NANJING MASSACRE MEMORIAL</span>
+        </div>
+      </div>
+      <nav aria-label="参观工具">
+        <span class="glass status" hidden><i></i><span id="online">连接中</span></span>
+        <button
+          id="audio"
+          class="glass circle"
+          aria-label="开启防空警报声"
+          title="开启防空警报声"
+          data-icon="muted"
+        ></button>
+        <button id="full" class="glass circle" aria-label="全屏" title="全屏" data-icon="expand"></button>
+        <button id="guide" class="glass pill" aria-label="参观导览" title="参观导览 (G)" data-icon="map">
+          导览
+        </button>
+      </nav>
+    </header>
+    <div id="markers">
+      <button class="gate" id="enter">
+        <span class="glass">进入展馆 <i data-icon="right"></i></span><b></b>
+      </button>
+      <button class="gate" id="inspect" hidden><span class="glass" id="read"></span><b></b></button>
+      <div id="filmTools" role="group" aria-label="纪念短片《请留一分钟》" hidden>
+        <button id="watchFilm" title="播放短片 (V)" data-icon="play">播放短片</button>
+        <span id="filmTime">01:39</span>
+        <button id="expandFilm" aria-label="放大观看" title="放大观看" data-icon="expand"></button>
+      </div>
+    </div>
+    <section id="bubbles" aria-label="访客表情" aria-live="polite"></section>
+    <div id="toast" role="status"></div>
+    <footer>
+      <div class="controls">
+        <div class="move">
+          <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+          <span>移动</span>
+        </div>
+        <div class="look"><i data-icon="mouse"></i>拖动视角</div>
+      </div>
+      <div class="joystick" aria-label="移动摇杆"><span></span></div>
+      <div id="aisle" aria-label="展厅位置" hidden>
+        <button
+          id="earlier"
+          class="glass circle"
+          data-icon="right"
+          title="上一组展板"
+          aria-label="上一组展板"
+        ></button>
+        <button id="sectionName" title="打开导览"><small></small><span></span></button>
+        <button
+          id="later"
+          class="glass circle"
+          data-icon="right"
+          title="下一组展板"
+          aria-label="下一组展板"
+        ></button>
+      </div>
+      <div class="actions">
+        <button class="pill primary" id="offer" data-icon="flower" title="献花 (F)">献花</button>
+        <button class="pill primary" id="back" data-icon="back" hidden>返回广场</button>
+        <button class="pill glass" id="react" hidden data-icon="smile" aria-expanded="false" title="表情 (R)">
+          表情
+        </button>
+        <div class="picker glass" hidden></div>
+      </div>
+    </footer>
+    <dialog id="modal">
+      <div id="content"></div>
+      <button class="circle close" id="close" data-icon="close" aria-label="关闭"></button>
+    </dialog>
+    <dialog id="filmDialog" aria-labelledby="filmTitle">
+      <h2 id="filmTitle">第十三个南京大屠杀死难者国家公祭日，请留一分钟</h2>
+      <button class="circle close" id="closeFilm" data-icon="close" aria-label="关闭放大观看"></button>
+      <video
+        id="film"
+        controls
+        playsinline
+        preload="none"
+        aria-labelledby="filmTitle"
+        src="/video/memorial.mp4"
+        poster="/video/cover.jpg"
+      ></video>
+      <div class="filmCredit">
+        <span>新华社　·　2026 年 12 月 13 日</span>
+        <a href="https://www.bilibili.com/video/BV1pTyAz3EHY/" target="_blank" rel="noopener noreferrer"
+          >原视频 ↗</a
+        >
+      </div>
+    </dialog>
+    <div id="fade"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
